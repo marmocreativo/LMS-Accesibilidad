@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Sin maximum-scale ni user-scalable=no: el usuario siempre puede hacer zoom (WCAG 1.4.4) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Prototipo de LMS móvil accesible con asistente de IA" />
+    <title>Aula LMS</title>
+    <script>
+      // Aplica el perfil guardado antes de pintar para evitar parpadeos de tema/tamaño
+      try {
+        var s = JSON.parse(localStorage.getItem("lms-a11y-perfil") || "{}");
+        var d = document.documentElement;
+        if (s.textScale) d.style.setProperty("--text-scale", s.textScale);
+        if (s.theme && s.theme !== "system") d.dataset.theme = s.theme;
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <noscript>Esta aplicación necesita JavaScript.</noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

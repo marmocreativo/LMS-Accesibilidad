@@ -1,0 +1,309 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource/atkinson-hyperlegible/400.css";
+@import "@fontsource/atkinson-hyperlegible/700.css";
+@import "@fontsource/atkinson-hyperlegible/400-italic.css";
+
+/*
+ * Temas: <html data-theme="light|dark|hc-light|hc-dark">
+ * Daltonismo: <html data-cvd="none|protan|deutan|tritan">
+ * Todo color de texto cumple 7:1 (WCAG 1.4.6 AAA) contra su fondo;
+ * bordes de controles y foco cumplen ≥3:1 (1.4.11).
+ */
+@custom-variant dark (&:is([data-theme="dark"] *, [data-theme="hc-dark"] *));
+@custom-variant hc (&:is([data-theme^="hc-"] *));
+@custom-variant simple (&:is([data-simple="true"] *));
+
+@theme inline {
+  --font-heading: var(--font-sans);
+  --font-sans: var(--app-font);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --color-highlight: var(--highlight);
+  --color-highlight-foreground: var(--highlight-foreground);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+}
+
+:root {
+  --app-font: "Atkinson Hyperlegible", system-ui, sans-serif;
+  --text-scale: 1;
+  --radius: 0.75rem;
+
+  /* Claro (por defecto) */
+  --background: #ffffff;
+  --foreground: #14142b;          /* 17.9:1 */
+  --card: #ffffff;
+  --card-foreground: #14142b;
+  --popover: #ffffff;
+  --popover-foreground: #14142b;
+  --primary: #3a2fa0;             /* 9.6:1 con blanco */
+  --primary-foreground: #ffffff;
+  --secondary: #eceaff;
+  --secondary-foreground: #261d7a; /* 11:1 */
+  --muted: #f1f2f6;
+  --muted-foreground: #464b5a;    /* 8.0:1 sobre muted, 8.9:1 sobre blanco */
+  --accent: #eceaff;
+  --accent-foreground: #261d7a;
+  --destructive: #a31515;         /* 7.6:1 */
+  --destructive-foreground: #ffffff;
+  --success: #14622f;             /* 7.4:1 */
+  --success-foreground: #ffffff;
+  --warning: #7a4100;             /* 7.5:1 */
+  --border: #c9cbd6;
+  --input: #6b7080;               /* 4.9:1 – borde de controles */
+  --ring: #b3400a;                /* foco naranja, 5.3:1 sobre blanco */
+  --highlight: #ffe066;           /* resaltado de lectura */
+  --highlight-foreground: #14142b;
+}
+
+[data-theme="dark"] {
+  --background: #0e1020;
+  --foreground: #f2f3f8;          /* 17:1 */
+  --card: #171a2e;
+  --card-foreground: #f2f3f8;
+  --popover: #171a2e;
+  --popover-foreground: #f2f3f8;
+  --primary: #b9b3ff;             /* 10:1 sobre fondo */
+  --primary-foreground: #14104a;
+  --secondary: #262a4a;
+  --secondary-foreground: #e4e2ff;
+  --muted: #202339;
+  --muted-foreground: #c5c9d8;    /* 10:1 */
+  --accent: #262a4a;
+  --accent-foreground: #e4e2ff;
+  --destructive: #ffaaa5;
+  --destructive-foreground: #3d0000;
+  --success: #8fe3a8;
+  --success-foreground: #002910;
+  --warning: #ffc978;
+  --border: #3a3f5c;
+  --input: #8d93ab;
+  --ring: #ffbf47;
+  --highlight: #ffe066;
+  --highlight-foreground: #14142b;
+}
+
+[data-theme="hc-light"] {
+  --background: #ffffff;
+  --foreground: #000000;
+  --card: #ffffff;
+  --card-foreground: #000000;
+  --popover: #ffffff;
+  --popover-foreground: #000000;
+  --primary: #000000;
+  --primary-foreground: #ffffff;
+  --secondary: #ffffff;
+  --secondary-foreground: #000000;
+  --muted: #ffffff;
+  --muted-foreground: #000000;
+  --accent: #fff200;
+  --accent-foreground: #000000;
+  --destructive: #8a0000;
+  --destructive-foreground: #ffffff;
+  --success: #004d1a;
+  --success-foreground: #ffffff;
+  --warning: #5c2e00;
+  --border: #000000;
+  --input: #000000;
+  --ring: #0000d6;
+  --highlight: #fff200;
+  --highlight-foreground: #000000;
+}
+
+[data-theme="hc-dark"] {
+  --background: #000000;
+  --foreground: #ffffff;
+  --card: #000000;
+  --card-foreground: #ffffff;
+  --popover: #000000;
+  --popover-foreground: #ffffff;
+  --primary: #fff200;
+  --primary-foreground: #000000;
+  --secondary: #000000;
+  --secondary-foreground: #ffffff;
+  --muted: #000000;
+  --muted-foreground: #ffffff;
+  --accent: #00e5ff;
+  --accent-foreground: #000000;
+  --destructive: #ff8a8a;
+  --destructive-foreground: #000000;
+  --success: #7dff9c;
+  --success-foreground: #000000;
+  --warning: #ffd166;
+  --border: #ffffff;
+  --input: #ffffff;
+  --ring: #00e5ff;
+  --highlight: #fff200;
+  --highlight-foreground: #000000;
+}
+
+/* Paletas para daltonismo: los estados nunca dependen de rojo/verde.
+   Además, todo estado lleva icono + texto (WCAG 1.4.1). */
+[data-cvd="protan"], [data-cvd="deutan"] {
+  --success: #0b4f9c;   /* azul en vez de verde */
+  --destructive: #8a4500; /* naranja oscuro en vez de rojo */
+  --ring: #0b4f9c;
+}
+[data-cvd="tritan"] {
+  --success: #00635a;   /* verde azulado */
+  --destructive: #a3004f; /* magenta en vez de rojo */
+  --warning: #8a2c00;
+  --ring: #a3004f;
+}
+[data-theme="dark"][data-cvd="protan"], [data-theme="dark"][data-cvd="deutan"] {
+  --success: #9cc8ff; --destructive: #ffb870; --ring: #9cc8ff;
+}
+[data-theme="dark"][data-cvd="tritan"] {
+  --success: #7fe0d4; --destructive: #ff9cc9; --ring: #ff9cc9;
+}
+
+/* Fuentes alternativas */
+[data-font="system"] { --app-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+[data-font="serif"] { --app-font: Georgia, "Times New Roman", serif; }
+[data-font="mono"] { --app-font: "Cascadia Mono", Consolas, ui-monospace, monospace; }
+
+@layer base {
+  html {
+    /* Escala de texto: todo el layout usa rem, así que escala hasta 200 % sin pérdida (1.4.4) */
+    font-size: calc(100% * var(--text-scale));
+    -webkit-text-size-adjust: 100%;
+    @apply font-sans;
+  }
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    line-height: 1.6;
+    /* Permite partir palabras largas con texto grande para evitar scroll horizontal (1.4.10) */
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+  p { max-width: 70ch; } /* 1.4.8: líneas no mayores a ~80 caracteres */
+
+  a {
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 2px;
+  }
+  [data-theme^="hc-"] a { color: var(--foreground); }
+
+  /* Foco visible, grueso y con contraste (2.4.7, 2.4.11, 2.4.13 AAA) */
+  :focus-visible {
+    outline: 3px solid var(--ring) !important;
+    outline-offset: 3px !important;
+    box-shadow: 0 0 0 6px var(--background) !important;
+    border-radius: 0.375rem;
+  }
+  [data-focus-strong="true"] :focus-visible {
+    outline-width: 5px !important;
+    outline-offset: 4px !important;
+  }
+
+  ::selection { background: var(--highlight); color: var(--highlight-foreground); }
+
+  /* El contenido enfocado no debe quedar tapado por la barra inferior fija (2.4.11) */
+  html { scroll-padding-bottom: 6rem; scroll-padding-top: 5rem; }
+}
+
+/* Espaciado de texto WCAG 1.4.12 (valores exactos de la norma) */
+[data-spacing="wide"] body * {
+  line-height: 1.8 !important;
+  letter-spacing: 0.12em !important;
+  word-spacing: 0.16em !important;
+}
+[data-spacing="wide"] p { margin-bottom: 2em !important; }
+[data-spacing="medium"] body * {
+  line-height: 1.7 !important;
+  letter-spacing: 0.05em !important;
+  word-spacing: 0.08em !important;
+}
+
+/* Movimiento reducido: por preferencia del sistema o por ajuste del estudiante (2.3.3) */
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion="full"]) *,
+  html:not([data-motion="full"]) *::before,
+  html:not([data-motion="full"]) *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+[data-motion="reduce"] *, [data-motion="reduce"] *::before, [data-motion="reduce"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Pantalla simplificada: oculta elementos decorativos y secundarios */
+[data-simple="true"] [data-decorative],
+[data-simple="true"] [data-secondary] { display: none !important; }
+[data-simple="true"] { --radius: 0.375rem; }
+[data-simple="true"] [data-slot="card"] { box-shadow: none !important; }
+
+/* Alto contraste: sin sombras ni fondos translúcidos, bordes sólidos */
+[data-theme^="hc-"] * { box-shadow: none !important; text-shadow: none !important; }
+[data-theme^="hc-"] [data-slot="card"],
+[data-theme^="hc-"] [data-slot="button"] { border-width: 2px; border-color: var(--border); }
+
+/* Modo de colores forzados de Windows (alto contraste del sistema) */
+@media (forced-colors: active) {
+  [data-slot="button"], [data-slot="card"], [data-slot="switch"], [data-slot="progress-track"] {
+    border: 2px solid CanvasText !important;
+  }
+  [data-slot="progress-indicator"], [data-slot="slider-range"] { background: Highlight !important; forced-color-adjust: none; }
+  mark, .reading-current { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+}
+
+/* Frase leída en voz alta */
+.reading-current {
+  background: var(--highlight);
+  color: var(--highlight-foreground);
+  border-radius: 0.25rem;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding: 0 0.15em;
+}
+
+/* Utilidad: solo para lectores de pantalla, visible al recibir foco */
+.skip-link {
+  position: absolute;
+  left: 0.5rem;
+  top: -10rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-weight: 700;
+  border-radius: 0.5rem;
+}
+.skip-link:focus { top: 0.5rem; }
