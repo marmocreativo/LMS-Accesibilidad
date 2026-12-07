@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useId, useRef, useState, type FormEvent } from "react"
 import { useLocation, useNavigate } from "react-router-dom"
-import { Loader2, Mic, Minus, Plus, Send, Sparkles, Undo2 } from "lucide-react"
+import { Loader2, Mic, Minus, Plus, Send, Sparkles, Undo2, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet"
+import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Textarea } from "@/components/ui/textarea"
 import { A11yControls } from "@/components/A11yControls"
@@ -153,6 +153,9 @@ function Chat({ closePanel }: { closePanel: () => void }) {
   useEffect(() => {
     const el = scrollRef.current
     if (el) el.scrollTop = el.scrollHeight
+    // Con texto grande el que hace scroll es el panel completo
+    const sheet = el?.closest<HTMLElement>("[data-slot=sheet-content]")
+    if (sheet && document.documentElement.dataset.largeText === "true") sheet.scrollTop = sheet.scrollHeight
   }, [app.chat.length, busy])
 
   const send = useCallback(async (raw: string) => {
@@ -199,7 +202,7 @@ function Chat({ closePanel }: { closePanel: () => void }) {
 
   return (
     <>
-    <div ref={scrollRef} className="min-h-0 flex-1 space-y-3 overflow-y-auto px-5 py-4">
+    <div ref={scrollRef} className="min-h-0 flex-1 space-y-3 overflow-y-auto px-5 py-4 in-data-[large-text=true]:flex-none in-data-[large-text=true]:overflow-visible">
       {!hasGemini && (
         <p className="rounded-xl border-2 border-warning p-3 text-sm">
           <strong>Modo demostración:</strong> sin clave de Gemini el asistente solo entiende peticiones básicas.
@@ -293,24 +296,38 @@ export function AiPanel() {
 
   return (
     <Sheet open={app.aiOpen} onOpenChange={app.setAiOpen}>
-      <SheetContent side="bottom" className="mx-auto flex h-[92dvh] max-w-2xl flex-col gap-0 rounded-t-3xl p-0">
-        <SheetHeader className="border-b px-5 pt-5 pb-3 pr-16">
-          <SheetTitle className="flex items-center gap-2">
-            <Sparkles className="size-6 text-primary" aria-hidden="true" /> Asistente del curso
-          </SheetTitle>
-          <SheetDescription>
-            Contexto: {course.title} · Clase {lessonCtx?.number} · {lessonCtx?.title}
-          </SheetDescription>
-        </SheetHeader>
-        <Tabs value={app.aiTab} onValueChange={(v) => app.setAiTab(String(v))} className="flex min-h-0 flex-1 flex-col gap-0">
+      {/*
+        Normal: encabezado fijo y cada pestaña hace su propio scroll.
+        Texto grande (≥150 %): todo el panel hace scroll y solo queda fija la barra con Cerrar,
+        para que el contenido nunca se quede sin espacio y siempre se pueda salir.
+      */}
+      <SheetContent
+        side="bottom"
+        showCloseButton={false}
+        className="mx-auto flex max-h-[92dvh] max-w-2xl flex-col gap-0 overflow-hidden rounded-t-3xl p-0 data-[side=bottom]:h-[92dvh] in-data-[large-text=true]:overflow-y-auto"
+      >
+        <div className="bg-popover px-5 pt-4 in-data-[large-text=true]:sticky in-data-[large-text=true]:top-0 in-data-[large-text=true]:z-10 in-data-[large-text=true]:border-b in-data-[large-text=true]:pb-2">
+          <div className="flex items-center justify-between gap-2">
+            <SheetTitle className="flex min-w-0 items-center gap-2 [overflow-wrap:normal]">
+              <Sparkles className="size-6 shrink-0 text-primary in-data-[large-text=true]:hidden" aria-hidden="true" /> Asistente del curso
+            </SheetTitle>
+            <SheetClose render={<Button variant="ghost" size="icon" className="shrink-0" aria-label="Cerrar asistente" />}>
+              <X aria-hidden="true" />
+            </SheetClose>
+          </div>
+        </div>
+        <SheetDescription className="border-b px-5 pt-0.5 pb-3 in-data-[large-text=true]:pt-2">
+          Contexto: {course.title} · Clase {lessonCtx?.number} · {lessonCtx?.title}
+        </SheetDescription>
+        <Tabs value={app.aiTab} onValueChange={(v) => app.setAiTab(String(v))} className="flex min-h-0 flex-1 flex-col gap-0 in-data-[large-text=true]:flex-none">
           <TabsList className="mx-5 mt-3 w-auto self-stretch">
             <TabsTrigger value="chat">Conversar</TabsTrigger>
             <TabsTrigger value="ajustes">Accesibilidad</TabsTrigger>
             <TabsTrigger value="herramientas">Ayuda</TabsTrigger>
           </TabsList>
-          <TabsContent value="chat" className="flex min-h-0 flex-1 flex-col text-base"><Chat closePanel={close} /></TabsContent>
-          <TabsContent value="ajustes" className="min-h-0 flex-1 overflow-y-auto px-5 py-4 text-base"><A11yControls headingLevel={3} /></TabsContent>
-          <TabsContent value="herramientas" className="min-h-0 flex-1 overflow-y-auto px-5 py-4 text-base">
+          <TabsContent value="chat" className="flex min-h-0 flex-1 flex-col text-base in-data-[large-text=true]:flex-none"><Chat closePanel={close} /></TabsContent>
+          <TabsContent value="ajustes" className="min-h-0 flex-1 overflow-y-auto px-5 py-4 text-base in-data-[large-text=true]:flex-none in-data-[large-text=true]:overflow-visible"><A11yControls headingLevel={3} /></TabsContent>
+          <TabsContent value="herramientas" className="min-h-0 flex-1 overflow-y-auto px-5 py-4 text-base in-data-[large-text=true]:flex-none in-data-[large-text=true]:overflow-visible">
             <h3 className="mb-3 text-xl font-bold">Herramientas extra</h3>
             <EmergencyTools />
           </TabsContent>
