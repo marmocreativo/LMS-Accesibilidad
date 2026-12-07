@@ -10,7 +10,7 @@ export default function Courses() {
   return (
     <div className="space-y-6">
       <h1 className="text-3xl font-bold">Mis cursos</h1>
-      <ul className="space-y-4">
+      <ul className="grid items-start gap-4 tablet:grid-cols-2">
         {courses.map((c) => {
           const pct = Math.floor((c.completedLessons / c.totalLessons) * 100)
           return (

@@ -100,7 +100,19 @@ export function describeChanges(prev: A11ySettings, next: A11ySettings): string[
   return out
 }
 
+export type Layout = "mobile" | "tablet" | "desktop"
+
+/**
+ * El diseño se decide con el ancho "efectivo" (ancho de la ventana ÷ escala de texto):
+ * con texto al 200 % una tablet usa el diseño móvil y nada se desborda (WCAG 1.4.10).
+ */
+export function computeLayout(width: number, scale: number): Layout {
+  const w = width / (scale || 1)
+  return w >= 1024 ? "desktop" : w >= 768 ? "tablet" : "mobile"
+}
+
 interface Ctx {
+  layout: Layout
   settings: A11ySettings
   resolvedTheme: Exclude<ThemeSetting, "system">
   update: (patch: Partial<A11ySettings>) => string[]
@@ -116,6 +128,17 @@ export function A11yProvider({ children }: { children: ReactNode }) {
   const [history, setHistory] = useState<A11ySettings[]>([])
   const settingsRef = useRef(settings)
   settingsRef.current = settings
+
+  const [width, setWidth] = useState(() => window.innerWidth)
+  useEffect(() => {
+    const onResize = () => setWidth(window.innerWidth)
+    window.addEventListener("resize", onResize)
+    return () => window.removeEventListener("resize", onResize)
+  }, [])
+  const layout = computeLayout(width, settings.textScale)
+  useEffect(() => {
+    document.documentElement.dataset.layout = layout
+  }, [layout])
 
   const prefersDark = useMedia("(prefers-color-scheme: dark)")
   const prefersMoreContrast = useMedia("(prefers-contrast: more)")
@@ -173,8 +196,8 @@ export function A11yProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const value = useMemo(
-    () => ({ settings, resolvedTheme, update, undo, canUndo: history.length > 0, reset }),
-    [settings, resolvedTheme, update, undo, history.length, reset],
+    () => ({ layout, settings, resolvedTheme, update, undo, canUndo: history.length > 0, reset }),
+    [layout, settings, resolvedTheme, update, undo, history.length, reset],
   )
   return <A11yContext.Provider value={value}>{children}</A11yContext.Provider>
 }

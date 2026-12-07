@@ -15,6 +15,9 @@
         var d = document.documentElement;
         if (s.textScale) d.style.setProperty("--text-scale", s.textScale);
         if (s.theme && s.theme !== "system") d.dataset.theme = s.theme;
+        // Mismo cálculo que computeLayout(): ancho efectivo = ancho ÷ escala de texto
+        var w = innerWidth / (s.textScale || 1);
+        d.dataset.layout = w >= 1024 ? "desktop" : w >= 768 ? "tablet" : "mobile";
       } catch (e) {}
     </script>
   </head>

@@ -87,7 +87,9 @@ export default function LessonPage() {
         {summaryMode && <SummaryPanel lesson={lesson} mode={summaryMode} onMode={setSummaryMode} onClose={() => setSummaryMode(null)} />}
       </div>
 
-      <div className="space-y-4 text-lg">
+      {/* Escritorio: texto a la izquierda y la figura fija a la derecha mientras se lee */}
+      <div className="grid items-start gap-6 desktop:grid-cols-[minmax(0,1fr)_24rem] desktop:gap-10">
+      <div className="max-w-[70ch] space-y-4 text-lg">
         {lesson.paragraphs.map((p, i) => (
           <Fragment key={i}>
             <p>
@@ -107,7 +109,7 @@ export default function LessonPage() {
       </div>
 
       {lesson.figure && (
-        <figure className="space-y-3 rounded-2xl border p-4">
+        <figure className="space-y-3 rounded-2xl border p-4 desktop:sticky desktop:top-8 desktop:max-h-[calc(100dvh-4rem)] desktop:overflow-y-auto">
           <SlopeGraph {...lesson.figure} />
           <figcaption className="space-y-2">
             <p className="font-bold">Figura: {lesson.figure.alt}</p>
@@ -120,8 +122,9 @@ export default function LessonPage() {
           </figcaption>
         </figure>
       )}
+      </div>
 
-      <nav aria-label="Clases del módulo" className="grid gap-2 sm:grid-cols-2">
+      <nav aria-label="Clases del módulo" className="grid gap-2 tablet:grid-cols-2">
         {prev ? (
           <ButtonLink to={`/cursos/${course.id}/clase/${prev.id}`} variant="outline" className="h-auto justify-start py-3 text-left">
             <ChevronLeft aria-hidden="true" />

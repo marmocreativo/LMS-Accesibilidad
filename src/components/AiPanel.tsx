@@ -14,6 +14,7 @@ import { useAnnounce } from "@/lib/announcer"
 import { useAppState, type ChatMessage } from "@/lib/app-state"
 import { segmentsFromElement, useReader } from "@/lib/reader"
 import { createRecognizer, sttSupported } from "@/lib/speech"
+import { cn } from "@/lib/utils"
 
 const SUGGESTIONS = [
   "No alcanzo a leer bien el texto",
@@ -293,6 +294,7 @@ export function AiPanel() {
   const close = useCallback(() => app.setAiOpen(false), [app])
   const lessonCtx = app.lesson ?? findLesson(CURRENT.courseId, CURRENT.lessonId)?.lesson
   const course = courses[0]
+  const mobile = useA11y().layout === "mobile"
 
   return (
     <Sheet open={app.aiOpen} onOpenChange={app.setAiOpen}>
@@ -301,10 +303,16 @@ export function AiPanel() {
         Texto grande (≥150 %): todo el panel hace scroll y solo queda fija la barra con Cerrar,
         para que el contenido nunca se quede sin espacio y siempre se pueda salir.
       */}
+      {/* Móvil: hoja inferior. Tablet y escritorio: panel lateral derecho de altura completa. */}
       <SheetContent
-        side="bottom"
+        side={mobile ? "bottom" : "right"}
         showCloseButton={false}
-        className="mx-auto flex max-h-[92dvh] max-w-2xl flex-col gap-0 overflow-hidden rounded-t-3xl p-0 data-[side=bottom]:h-[92dvh] in-data-[large-text=true]:overflow-y-auto"
+        className={cn(
+          "flex flex-col gap-0 overflow-hidden p-0 in-data-[large-text=true]:overflow-y-auto",
+          mobile
+            ? "mx-auto max-h-[92dvh] max-w-2xl rounded-t-3xl data-[side=bottom]:h-[92dvh]"
+            : "border-l-2 data-[side=right]:w-[min(30rem,100vw)] data-[side=right]:sm:max-w-none",
+        )}
       >
         <div className="bg-popover px-5 pt-4 in-data-[large-text=true]:sticky in-data-[large-text=true]:top-0 in-data-[large-text=true]:z-10 in-data-[large-text=true]:border-b in-data-[large-text=true]:pb-2">
           <div className="flex items-center justify-between gap-2">

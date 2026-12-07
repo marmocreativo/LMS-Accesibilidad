@@ -10,7 +10,7 @@ export default function Messages() {
         <h1 className="text-3xl font-bold">Mensajes</h1>
         <p className="text-muted-foreground">{unread} sin leer</p>
       </div>
-      <ul className="space-y-3">
+      <ul className="grid items-start gap-3 desktop:grid-cols-2">
         {messages.map((m) => (
           <li key={m.id}>
             <article className={`rounded-2xl border-2 p-4 ${m.unread ? "border-primary bg-card" : "border-border"}`} aria-labelledby={`msg-${m.id}`}>

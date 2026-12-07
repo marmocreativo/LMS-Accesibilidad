@@ -168,6 +168,9 @@ export function A11yControls({ headingLevel = 2 }: { headingLevel?: 2 | 3 }) {
         </Button>
       </div>
 
+      {/* Consulta de contenedor: 2 columnas solo si hay espacio (página de ajustes en pantalla ancha), 1 en el panel */}
+      <div className="@container">
+      <div className="grid items-start gap-8 @3xl:grid-cols-2">
       <Section level={headingLevel} title="Lectura">
         <div className="rounded-xl border p-4"><TextSizeControl /></div>
         <Choice legend="Espaciado del texto" field="spacing" hint="El modo máximo usa los valores de WCAG 1.4.12: interlineado 1.5 o más, letras 0.12, palabras 0.16." />
@@ -189,6 +192,8 @@ export function A11yControls({ headingLevel = 2 }: { headingLevel?: 2 | 3 }) {
         <VoiceControls />
         <Toggle label="Leer respuestas del asistente" description="El asistente lee en voz alta cada respuesta." checked={settings.autoReadAi} onChange={(v) => toggle({ autoReadAi: v })} />
       </Section>
+      </div>
+      </div>
 
       <p className="text-sm text-muted-foreground">Tus ajustes se guardan en tu perfil de este dispositivo.</p>
     </div>

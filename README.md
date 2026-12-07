@@ -1,6 +1,6 @@
 # LMS-Accesibilidad · Aula
 
-Prototipo de UI móvil de un LMS con **asistente de IA (Gemini)**, construido con React + Vite + TypeScript + Tailwind v4 + shadcn/ui (primitivas Base UI).
+Prototipo de UI de un LMS (pensado primero para móvil, adaptable a tablet y escritorio) con **asistente de IA (Gemini)**, construido con React + Vite + TypeScript + Tailwind v4 + shadcn/ui (primitivas Base UI).
 
 ## Arranque local
 
@@ -84,7 +84,7 @@ El agente usa *function calling* de Gemini (`src/lib/agent.ts`): `ajustar_interf
 | 1.3.1 Información y relaciones | Landmarks (`header`, `main`, `nav`), encabezados en orden, `fieldset`/`legend`, tabla equivalente a la gráfica de progreso |
 | 1.4.1 Uso del color | Estados siempre con icono + texto; paletas para protanopia, deuteranopia y tritanopia |
 | 1.4.3 / 1.4.6 Contraste | **≥7:1 (AAA)** en todo el texto de los 4 temas y paletas de daltonismo (verificado) |
-| 1.4.4 / 1.4.10 Cambio de tamaño y reflow | Escala de 90 % a 200 % en `rem`; sin scroll horizontal a 320 px con 200 % + espaciado máximo; la barra inferior deja de ser fija con texto grande |
+| 1.4.4 / 1.4.10 Cambio de tamaño y reflow | Escala de 90 % a 200 % en `rem`; sin scroll horizontal a 320 px con 200 % + espaciado máximo; la barra inferior deja de ser fija con texto grande. El diseño (móvil · tablet con riel · escritorio con barra lateral) se elige con el ancho ÷ escala de texto, así que agrandar el texto lleva al diseño más angosto en vez de desbordar |
 | 1.4.11 Contraste no textual | Bordes de controles ≥3:1, foco ≥3:1 |
 | 1.4.12 Espaciado del texto | Modo "Máximo" con los valores exactos de la norma |
 | 2.1.1 Teclado | Todo es operable con teclado; Escape cierra paneles |

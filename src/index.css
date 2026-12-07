@@ -14,6 +14,10 @@
 @custom-variant dark (&:is([data-theme="dark"] *, [data-theme="hc-dark"] *));
 @custom-variant hc (&:is([data-theme^="hc-"] *));
 @custom-variant simple (&:is([data-simple="true"] *));
+/* Diseño según el ancho efectivo (ver computeLayout): tablet incluye escritorio */
+@custom-variant tablet (&:is([data-layout="tablet"] *, [data-layout="desktop"] *));
+@custom-variant desktop (&:is([data-layout="desktop"] *));
+@custom-variant mobile (&:is([data-layout="mobile"] *));
 
 @theme inline {
   --font-heading: var(--font-sans);

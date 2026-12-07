@@ -6,7 +6,7 @@ import { sttSupported } from "@/lib/speech"
 
 const RATES = [0.75, 1, 1.25, 1.5, 2]
 
-/** Barra flotante de lectura en voz alta, sobre la navegación inferior. */
+/** Barra flotante de lectura en voz alta: sobre la navegación inferior (móvil) o en la esquina inferior derecha. */
 export function ReaderBar() {
   const r = useReader()
   const { settings, update } = useA11y()
@@ -18,7 +18,7 @@ export function ReaderBar() {
   return (
     <section
       aria-label="Lectura en voz alta"
-      className="fixed inset-x-0 bottom-[var(--nav-h)] z-40 mx-auto max-w-2xl px-3 pb-2"
+      className="fixed inset-x-0 bottom-[var(--nav-h)] z-40 mx-auto max-w-2xl px-3 pb-2 tablet:inset-x-auto tablet:right-4 tablet:bottom-4 tablet:mx-0 tablet:w-[min(28rem,calc(100vw-2rem))] tablet:p-0"
     >
       <div className="rounded-2xl border-2 border-primary bg-card p-3 shadow-lg">
         <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">

@@ -3,7 +3,8 @@ import { CheckCircle2, Circle, CircleDot, Sparkles } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Progress, ProgressLabel, ProgressValue } from "@/components/ui/progress"
-import { CURRENT, courses, type Lesson } from "@/data/courses"
+import { CURRENT, courses, messages, type Lesson } from "@/data/courses"
+import { useA11y } from "@/lib/a11y-settings"
 import { useAppState } from "@/lib/app-state"
 import { usePageTitle } from "@/lib/use-page-title"
 import { ButtonLink } from "@/components/ButtonLink"
@@ -22,6 +23,8 @@ function greeting() {
 export default function Home() {
   usePageTitle("Inicio")
   const app = useAppState()
+  const { layout } = useA11y()
+  const unread = messages.filter((m) => m.unread)
   const course = courses[0]
   const module = course.modules[0]
   const current = module.lessons.find((l) => l.id === CURRENT.lessonId)!
@@ -34,6 +37,8 @@ export default function Home() {
         <p className="text-lg text-muted-foreground">Sigue donde te quedaste</p>
       </div>
 
+      <div className="grid items-start gap-6 desktop:grid-cols-[minmax(0,1fr)_22rem] desktop:gap-8">
+      <div className="space-y-6">
       <Card className="border-2 border-primary">
         <CardHeader>
           <p className="font-semibold text-muted-foreground">{course.title}</p>
@@ -75,15 +80,35 @@ export default function Home() {
           })}
         </ol>
       </section>
+      </div>
+
+      <div className="space-y-6 desktop:sticky desktop:top-8">
 
       <aside aria-labelledby="ia-hint" className="flex items-start gap-3 rounded-2xl bg-secondary p-4 text-secondary-foreground" data-secondary>
         <Sparkles className="mt-1 size-6 shrink-0" aria-hidden="true" />
         <div className="space-y-2">
           <h2 id="ia-hint" className="text-lg font-bold">¿Te ayudo con esta clase?</h2>
-          <p>Toca el botón IA para leer, resumir o preguntar.</p>
+          <p>{layout === "mobile" ? "Toca el botón IA" : layout === "tablet" ? "Usa el botón IA" : "Usa el botón Asistente de IA"} para leer, resumir o preguntar.</p>
           <Button variant="outline" onClick={() => app.openAi()} aria-haspopup="dialog">Abrir asistente</Button>
         </div>
       </aside>
+
+      {layout === "desktop" && unread.length > 0 && (
+        <section aria-labelledby="recientes-h" className="space-y-3 rounded-2xl border p-4">
+          <h2 id="recientes-h" className="text-lg font-bold">Mensajes sin leer</h2>
+          <ul className="space-y-3">
+            {unread.map((m) => (
+              <li key={m.id}>
+                <p className="font-semibold">{m.subject}</p>
+                <p className="text-sm text-muted-foreground">{m.from} · <time>{m.time}</time></p>
+              </li>
+            ))}
+          </ul>
+          <Link to="/mensajes" className="inline-flex min-h-11 items-center font-semibold">Ver todos los mensajes</Link>
+        </section>
+      )}
+      </div>
+      </div>
     </div>
   )
 }

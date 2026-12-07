@@ -22,7 +22,7 @@ export default function ProgressPage() {
     <div className="space-y-6">
       <h1 className="text-3xl font-bold">Tu progreso</h1>
 
-      <ul className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+      <ul className="grid grid-cols-1 gap-3 tablet:grid-cols-3">
         {[
           { icon: Trophy, label: "Clases terminadas", value: `${done} de ${total}` },
           { icon: Flame, label: "Racha", value: "4 días" },
@@ -38,6 +38,7 @@ export default function ProgressPage() {
         ))}
       </ul>
 
+      <div className="grid items-start gap-6 desktop:grid-cols-2 desktop:gap-10">
       <section aria-labelledby="por-curso" className="space-y-3">
         <h2 id="por-curso" className="text-2xl font-bold">Por curso</h2>
         <ul className="space-y-4">
@@ -78,6 +79,7 @@ export default function ProgressPage() {
           </tbody>
         </table>
       </section>
+      </div>
     </div>
   )
 }
